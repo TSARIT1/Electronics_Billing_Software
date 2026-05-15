@@ -1,7 +1,6 @@
 import { useEffect } from "react";
 import { Outlet } from "react-router-dom";
 import useStore from "../../store/useStore";
-import Footer from "./Footer";
 import Navbar from "./Navbar";
 import Sidebar from "./Sidebar";
 
@@ -34,7 +33,7 @@ const MainLayout = () => {
   }, [setSidebarOpen, setSidebarCollapsed]);
 
   return (
-    <div className="min-h-screen bg-app-bg text-text-main">
+    <div className="min-h-screen overflow-x-hidden bg-app-bg text-text-main">
       <Sidebar />
       {sidebarOpen && (
         <button
@@ -50,10 +49,11 @@ const MainLayout = () => {
         }`}
       >
         <Navbar />
-        <main className="px-6 pb-10 pt-6 lg:px-8">
-          <Outlet />
+        <main className="px-4 pb-12 pt-6 sm:px-6 lg:px-8">
+          <div className="mx-auto w-full max-w-[1600px]">
+            <Outlet />
+          </div>
         </main>
-        <Footer />
       </div>
     </div>
   );

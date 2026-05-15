@@ -1,4 +1,5 @@
 import { AnimatePresence, motion } from "framer-motion";
+import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import Button from "../ui/Button";
 
@@ -9,10 +10,15 @@ const ProfileModal = ({ isOpen, onClose, profile, onSave }) => {
   const {
     register,
     handleSubmit,
+    reset,
     formState: { errors },
   } = useForm({
     defaultValues: profile,
   });
+
+  useEffect(() => {
+    reset(profile);
+  }, [profile, reset]);
 
   const submitHandler = (values) => {
     onSave(values);
@@ -41,6 +47,72 @@ const ProfileModal = ({ isOpen, onClose, profile, onSave }) => {
               <p className="text-sm text-text-muted">
                 Update your personal details and save changes.
               </p>
+            </div>
+
+            <div className="mb-6 rounded-2xl border border-card-border bg-slate-50 p-4">
+              <div className="mb-3 flex items-center justify-between gap-3">
+                <div>
+                  <h4 className="text-sm font-semibold text-text-main">
+                    Registration Details
+                  </h4>
+                  <p className="text-xs text-text-muted">
+                    Values collected at sign up and shown across the user panel.
+                  </p>
+                </div>
+                <div className="rounded-full bg-white px-3 py-1 text-xs font-semibold text-text-muted">
+                  {profile.tenantId || "No tenant ID"}
+                </div>
+              </div>
+              <div className="grid grid-cols-1 gap-3 text-sm md:grid-cols-2">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wide text-text-muted">
+                    Company
+                  </p>
+                  <p className="mt-1 font-medium text-text-main">
+                    {profile.companyName || profile.name || "-"}
+                  </p>
+                </div>
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wide text-text-muted">
+                    Username
+                  </p>
+                  <p className="mt-1 font-medium text-text-main">
+                    {profile.username || "-"}
+                  </p>
+                </div>
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wide text-text-muted">
+                    Email
+                  </p>
+                  <p className="mt-1 font-medium text-text-main">
+                    {profile.companyEmail || profile.email || "-"}
+                  </p>
+                </div>
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wide text-text-muted">
+                    Phone
+                  </p>
+                  <p className="mt-1 font-medium text-text-main">
+                    {profile.companyPhone || profile.phone || "-"}
+                  </p>
+                </div>
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wide text-text-muted">
+                    GSTIN
+                  </p>
+                  <p className="mt-1 font-medium text-text-main">
+                    {profile.gstin || "-"}
+                  </p>
+                </div>
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wide text-text-muted">
+                    Address
+                  </p>
+                  <p className="mt-1 font-medium text-text-main">
+                    {profile.companyAddress || "-"}
+                  </p>
+                </div>
+              </div>
             </div>
 
             <form

@@ -8,7 +8,7 @@ const badgeStyles = {
 
 const Badge = ({ variant = "neutral", className = "", children }) => (
   <span
-    className={`rounded-full px-3 py-1 text-xs font-semibold ${
+    className={`inline-flex items-center rounded-full border border-transparent px-3 py-1 text-xs font-semibold tracking-wide ${
       badgeStyles[variant] || badgeStyles.neutral
     } ${className}`}
   >

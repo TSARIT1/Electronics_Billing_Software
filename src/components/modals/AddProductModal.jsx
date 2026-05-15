@@ -13,8 +13,8 @@ const AddProductModal = ({ isOpen, onClose, onSave }) => {
     reset,
   } = useForm();
 
-  const submitHandler = (values) => {
-    onSave(values);
+  const submitHandler = async (values) => {
+    await onSave(values);
     reset();
     onClose();
   };

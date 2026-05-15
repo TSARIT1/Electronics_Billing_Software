@@ -41,7 +41,7 @@ const Navbar = () => {
     .toUpperCase();
 
   return (
-    <header className="sticky top-0 z-20 bg-app-bg/90 px-6 py-4 backdrop-blur lg:px-8">
+    <header className="sticky top-0 z-20 border-b border-white/60 bg-app-bg/90 px-4 py-4 backdrop-blur sm:px-6 lg:px-8">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex items-center gap-3">
           <button
@@ -65,7 +65,7 @@ const Navbar = () => {
         </div>
 
         <div className="flex flex-1 items-center gap-3 lg:justify-end">
-          <div className="hidden flex-1 items-center gap-2 rounded-xl border border-card-border bg-white px-3 py-2 text-sm text-text-muted shadow-soft md:flex md:max-w-sm">
+          <div className="hidden flex-1 items-center gap-2 rounded-xl border border-card-border bg-white px-3 py-2 text-sm text-text-muted shadow-soft md:flex md:max-w-md">
             <Search size={16} />
             <input
               placeholder="Search here"
@@ -103,7 +103,9 @@ const Navbar = () => {
             )}
             <div className="hidden text-sm md:block">
               <p className="font-semibold text-text-main">{profile.name}</p>
-              <p className="text-xs text-text-muted">{profile.role}</p>
+              <p className="text-xs text-text-muted">
+                {profile.companyName || profile.role || "User"}
+              </p>
             </div>
             <ChevronDown size={16} className="text-text-muted" />
           </button>

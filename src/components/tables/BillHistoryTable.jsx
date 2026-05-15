@@ -7,59 +7,62 @@ const statusVariant = (status) => {
   return "neutral";
 };
 
-const BillHistoryTable = ({ data }) => (
-  <div className="overflow-x-auto">
-    <table className="w-full min-w-[900px] text-sm">
-      <thead className="text-left text-xs font-semibold text-text-muted">
+const BillHistoryTable = ({ data, onPrint }) => (
+  <div className="overflow-hidden rounded-2xl border border-card-border bg-white shadow-card">
+    <div className="overflow-x-auto">
+      <table className="w-full min-w-[900px] text-sm">
+        <thead className="bg-slate-50 text-left text-xs font-semibold uppercase tracking-wide text-text-muted">
         <tr>
-          <th className="pb-3">Bill ID</th>
-          <th className="pb-3">Customer</th>
-          <th className="pb-3">Date</th>
-          <th className="pb-3">Items</th>
-          <th className="pb-3">Total</th>
-          <th className="pb-3">Payment</th>
-          <th className="pb-3">Status</th>
-          <th className="pb-3">Actions</th>
+            <th className="px-5 py-4">Bill ID</th>
+            <th className="px-5 py-4">Customer</th>
+            <th className="px-5 py-4">Date</th>
+            <th className="px-5 py-4">Items</th>
+            <th className="px-5 py-4">Total</th>
+            <th className="px-5 py-4">Payment</th>
+            <th className="px-5 py-4">Status</th>
+            <th className="px-5 py-4">Actions</th>
         </tr>
-      </thead>
-      <tbody>
-        {data.map((row) => (
-          <tr key={row.id} className="border-t border-card-border">
-            <td className="py-4 font-medium text-text-main">{row.id}</td>
-            <td className="py-4 text-text-muted">{row.customer}</td>
-            <td className="py-4 text-text-muted">{row.date}</td>
-            <td className="py-4 text-text-muted">{row.items}</td>
-            <td className="py-4 text-text-main">{row.total}</td>
-            <td className="py-4 text-text-muted">{row.payment}</td>
-            <td className="py-4">
-              <Badge variant={statusVariant(row.status)}>{row.status}</Badge>
-            </td>
-            <td className="py-4">
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-card-border text-text-muted hover:text-primary"
-                >
-                  <Eye size={14} />
-                </button>
-                <button
-                  type="button"
-                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-card-border text-text-muted hover:text-primary"
-                >
-                  <Printer size={14} />
-                </button>
-                <button
-                  type="button"
-                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-card-border text-text-muted hover:text-primary"
-                >
-                  <FileText size={14} />
-                </button>
-              </div>
-            </td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {data.map((row) => (
+            <tr key={row.id} className="border-t border-card-border transition hover:bg-slate-50/70">
+              <td className="px-5 py-4 font-medium text-text-main">{row.id}</td>
+              <td className="px-5 py-4 text-text-muted">{row.customer}</td>
+              <td className="px-5 py-4 text-text-muted">{row.date}</td>
+              <td className="px-5 py-4 text-text-muted">{row.items}</td>
+              <td className="px-5 py-4 font-medium text-text-main">{row.total}</td>
+              <td className="px-5 py-4 text-text-muted">{row.payment}</td>
+              <td className="px-5 py-4">
+                <Badge variant={statusVariant(row.status)}>{row.status}</Badge>
+              </td>
+              <td className="px-5 py-4">
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    className="flex h-9 w-9 items-center justify-center rounded-xl border border-card-border bg-white text-text-muted transition hover:border-primary/30 hover:text-primary"
+                  >
+                    <Eye size={14} />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onPrint?.(row)}
+                    className="flex h-9 w-9 items-center justify-center rounded-xl border border-card-border bg-white text-text-muted transition hover:border-primary/30 hover:text-primary"
+                  >
+                    <Printer size={14} />
+                  </button>
+                  <button
+                    type="button"
+                    className="flex h-9 w-9 items-center justify-center rounded-xl border border-card-border bg-white text-text-muted transition hover:border-primary/30 hover:text-primary"
+                  >
+                    <FileText size={14} />
+                  </button>
+                </div>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   </div>
 );
 
